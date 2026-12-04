@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       DEPLOY_HOST:
-        description: Optional target hostname (alienware.headscale.node or nextcloud.headscale.node); leave blank for both.
-        required: false
+        description: >-
+          An explicit DNS hostname or IP is required. Custom targets require a
+          stack-name override.
+        required: true
         type: string
-        default: "alienware.headscale.node"
       compose_deploy_docker_stack_name:
         description: Stack name override for selected host(s).
         required: true
@@ -23,15 +24,6 @@ on:
         required: false
         type: string
         default: "gregory"
-  push:
-    branches:
-      - main
-      - master
-  pull_request:
-    branches:
-      - main
-      - master
-
 permissions:
   contents: read
 
