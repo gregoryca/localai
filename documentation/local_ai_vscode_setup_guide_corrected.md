@@ -15,7 +15,7 @@ This guide summarizes the optimized local AI setup for **VS Code Chat / GitHub C
 | `granite-4.2-8b-q4` | 32,768 | 28 (full GPU) | ~5.0 GB |
 | `gemma-4-12b-it-qat-mtp` | 32,000 | 28 (full GPU) | ~7.0 GB |
 
-**Critical insight:** The guide's advice to "hard-cap context to 8192" is **incorrect**. The actual configs use 32k–128k contexts and run fine. The real constraint is **VRAM**, not context size.
+**Critical insight:** The guide's advice to "hard-cap context to 8192" is **incorrect**. The actual configs use 32k–128k contexts and run fine. The real constraint is **VRAM**, not context size. The `qwen2.5-coder-14b-instruct-abliterated-q4_k_m` model has a context size of 32768 tokens.
 
 ---
 
