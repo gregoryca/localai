@@ -9,8 +9,10 @@ services:
       retries: 5
     shm_size: 2gb
     volumes:
-      - ./models:/models
-      - ./backends:/backends
+      - /mnt/localai-nvme/backends:/backends:rw
+      - /mnt/localai-nvme/models:/models:rw
+      - /mnt/localai-nvme/configuration:/configuration:rw
+      - /mnt/localai-nvme/models/.prompt-cache:/data/prompt-cache:rw
     network_mode: host
     environment:
       - CUDA_VISIBLE_DEVICES=0
@@ -20,7 +22,7 @@ services:
       - LOCALAI_SINGLE_ACTIVE_BACKEND=true
       - LOCALAI_DISABLE_GUESSING=true
       # Force llama.cpp parameters to skip MTP nextn sequence evaluation
-      - LLAMACPP_ARGS="--cont-batching=false"
+      - LLAMACPP_ARGS=--cont-batching=false
       - LOCALAI_MODEL_LOAD_FAILURE_COOLDOWN=0
     restart: always
     deploy:
